@@ -4,14 +4,13 @@
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-.head{
+.head {
   color: white;
-  font-weight:bold;
-  font-family:"roboto";
-  padding:10px;
-  font-size:25px;
+  font-weight: bold;
+  font-family: "roboto";
+  padding: 10px;
+  font-size: 25px;
 }
-
 
 .dashboard .container {
   max-width: 1200px;
@@ -35,12 +34,28 @@
   opacity: 0.9;
 }
 
-/* Stats Grid */
+/* Stats Grid - FIXED FONT SIZES */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.5rem;
   margin-bottom: 3rem;
+}
+
+/* FIXED: User Dashboard Medium Font Sizes */
+.stat-content p,
+.stat-label {
+  font-size: 1rem !important; /* Changed from large to medium */
+  font-weight: 500 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-content h3,
+.stat-number {
+  font-size: 2rem !important; /* Reduced from 3rem */
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .stat-card {
@@ -107,6 +122,15 @@
   padding: 2rem;
   margin-bottom: 3rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.quick-stats .stat-item h3 {
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+}
+
+.quick-stats .stat-item .stat-number {
+  font-size: 2.2rem !important;
 }
 
 .quick-actions h2 {
@@ -366,4 +390,4 @@
   .recent-bookings {
     padding: 1.5rem;
   }
-} 
+}

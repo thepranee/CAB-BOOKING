@@ -17,8 +17,8 @@
   margin: 0 auto;
   padding: 0 2rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 2rem;
   align-items: center;
 }
 
@@ -87,7 +87,7 @@
   box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
 }
 
-/* FINAL FIXED: Hero Image Animation - Car on Road */
+/* Left Car Animation */
 .hero-image {
   display: flex;
   justify-content: center;
@@ -98,17 +98,16 @@
   position: relative;
   width: 300px;
   height: 200px;
-  overflow: hidden; /* Clips animation boundaries */
-  border-radius: 10px; /* Optional rounded corners */
+  overflow: hidden;
+  border-radius: 10px;
 }
 
-/* FINAL FIXED: Car sits directly on the road */
 .car {
   font-size: 4rem;
   position: absolute;
-  bottom: 15px; /* Car sits just above the 20px road - NO GAP */
-  left: 100%; /* Start from right side */
-  transform: none; /* Removed vertical centering for road positioning */
+  bottom: 15px;
+  left: 100%;
+  transform: none;
   animation: drive 4s infinite linear;
   width: 80px;
   height: 80px;
@@ -117,7 +116,6 @@
   justify-content: center;
 }
 
-/* FIXED: Road Animation */
 .road {
   position: absolute;
   bottom: 0;
@@ -130,23 +128,80 @@
   animation: roadMove 1s infinite linear;
 }
 
-/* FINAL FIXED: Car Movement - Right to Left */
 @keyframes drive {
   0% { 
-    left: 100%; /* Start completely off-screen right */
+    left: 100%;
   }
   100% { 
-    left: -80px; /* End completely off-screen left */
+    left: -80px;
   }
 }
 
-/* FINAL FIXED: Road Movement - Left to Right */
 @keyframes roadMove {
   0% { 
     background-position: 0 0, 20px 0; 
   }
   100% { 
     background-position: 40px 0, 60px 0; 
+  }
+}
+
+/* Right Car Animation - NEW */
+.hero-visual-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.car-animation-right {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.car-right {
+  font-size: 4rem;
+  position: absolute;
+  bottom: 15px;
+  right: 100%;
+  transform: none;
+  animation: driveRight 4s infinite linear;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.road-right {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(90deg, #333 25%, transparent 25%), 
+              linear-gradient(90deg, #333 25%, transparent 25%);
+  background-size: 40px 20px;
+  background-position: 0 0, 20px 0;
+  animation: roadMoveRight 1s infinite linear;
+}
+
+@keyframes driveRight {
+  0% { 
+    right: 100%;
+  }
+  100% { 
+    right: -80px;
+  }
+}
+
+@keyframes roadMoveRight {
+  0% { 
+    background-position: 0 0, 20px 0; 
+  }
+  100% { 
+    background-position: -40px 0, -20px 0; 
   }
 }
 
@@ -301,24 +356,10 @@
     grid-template-columns: 1fr;
   }
 
-  /* UPDATED: Mobile animation container */
-  .car-animation {
-    width: 200px;
-    height: 150px;
-  }
-
-  /* UPDATED: Mobile car positioning on road */
-  .car {
-    font-size: 3rem;
-    width: 60px;
-    height: 60px;
-    bottom: 12px; /* Adjusted for mobile road positioning */
-  }
-  
-  /* UPDATED: Mobile keyframes */
-  @keyframes drive {
-    0% { left: 100%; }
-    100% { left: -60px; } /* Adjusted for mobile car width */
+  /* Hide car animations on mobile */
+  .car-animation,
+  .car-animation-right {
+    display: none;
   }
 }
 
@@ -337,40 +378,4 @@
   .cta-section h2 {
     font-size: 2rem;
   }
-
-  /* UPDATED: Extra small screen adjustments */
-  .car-animation {
-    width: 180px;
-    height: 120px;
-  }
-
-  .car {
-    font-size: 2.5rem;
-    width: 50px;
-    height: 50px;
-    bottom: 10px; /* Further adjusted for very small screens */
-  }
-
-  .road {
-    height: 15px; /* Slightly smaller road on very small screens */
-  }
-  
-  @keyframes drive {
-    0% { left: 100%; }
-    100% { left: -50px; } /* Adjusted for extra small car width */
-  }
-}
-
-/* ADDITIONAL: Animation Performance Optimization */
-.car-animation * {
-  will-change: transform, left, background-position;
-}
-
-/* ADDITIONAL: Hover Effects for Animation Container */
-.car-animation:hover .car {
-  animation-duration: 2s; /* Speed up on hover */
-}
-
-.car-animation:hover .road {
-  animation-duration: 0.5s; /* Speed up road on hover */
 }

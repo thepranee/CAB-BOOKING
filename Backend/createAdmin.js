@@ -1,19 +1,18 @@
 const mongoose = require('mongoose');
 const User = require('./db/user');
 
-mongoose.connect('mongodb://127.0.0.1:27017/Cab-Booking')
+// Change this line to match your .env file
+mongoose.connect('mongodb://127.0.0.1:27017/rideease')  // Changed from 'Cab-Booking' to 'rideease'
   .then(() => console.log("✅ MongoDB connected successfully"))
   .catch(err => console.error("❌ MongoDB connection error:", err));
 
 const createAdmin = async () => {
   try {
-    const adminEmail = "varanasibadhrinadh@gmail.com"; // Your email
+    const adminEmail = "praneeth@gmail.com";
     
-    // Check if THIS specific admin already exists
     const existingAdmin = await User.findOne({ email: adminEmail });
     
     if (existingAdmin) {
-      // If user exists but is not admin, make them admin
       if (existingAdmin.role !== 'admin') {
         existingAdmin.role = 'admin';
         await existingAdmin.save();
@@ -30,15 +29,15 @@ const createAdmin = async () => {
     
     // Create new admin user
     const admin = new User({
-      name: "Badhrinadh",
-      email: "varanasibadhrinadh@gmail.com",
+      name: "Praneeth",
+      email: "praneeth@gmail.com",
       password: "123456",
       role: "admin"
     });
 
     await admin.save();
     console.log("✅ Admin user created successfully!");
-    console.log("📧 Email:", adminEmail); // Fixed the typo
+    console.log("📧 Email:", adminEmail);
     console.log("🔑 Password: 123456");
     console.log("👤 Role: admin");
     
